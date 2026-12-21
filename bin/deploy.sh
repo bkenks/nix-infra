@@ -1,5 +1,16 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
-nix run nixpkgs#nixos-rebuild -- switch --flake '.#000-0jw' \
-  --target-host rootish@<ip> --build-host rootish@<ip> --sudo
+# SSH_KEY="/Users/briankenkel/.ssh/pub.d/infra.pub"
+# SSH_CONFIG="ssh -i $SSH_KEY"
+
+# USER="rootish"
+HOST="000-0jw"
+# ADDR="$USER@$HOST"
+ADDR="$HOST"
+
+nix run nixpkgs#nixos-rebuild -- switch \
+    --flake '.#000-0jw' \
+    --target-host "$ADDR" \
+    --build-host "$ADDR" \
+    --sudo
