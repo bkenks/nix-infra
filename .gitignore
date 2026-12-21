@@ -1,2 +1,7 @@
+# Directories
+**/.zed/
 **/.vscode/
+**/.tmp/
+
+# Mise/Fnox
 **/.local**

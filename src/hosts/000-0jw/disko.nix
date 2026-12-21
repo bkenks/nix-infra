@@ -1,7 +1,3 @@
-# disko layout: GPT on the NVMe.
-#   p1  ESP   1G     vfat, label "boot",  /boot
-#   p2  root  rest   ext4, label "nixos", /
-#   p3  swap  8G     swap, label "swap"
 {
   disko.devices.disk.main = {
     type = "disk";
@@ -40,7 +36,7 @@
           };
         };
         swap = {
-          size = "100%"; # whatever is left (the last 8 GiB) -> p3
+          size = "100%"; # whatever is left (the last X GiB) -> p3
           content = {
             type = "swap";
             extraArgs = [
