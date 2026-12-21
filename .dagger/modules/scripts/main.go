@@ -59,16 +59,29 @@ func (m *Scripts) Shellcheck(ctx context.Context) error {
 	return err
 }
 
-// Format every .nix file with nixfmt.
-//
-// +generate
+// // Format every .nix file with nixfmt.
+// //
+// // +generate
+// func (m *Scripts) Fmt() *core.Changeset {
+// 	formatted := core.NewContainer().
+// 		From("nixos/nix:2.28.3").
+// 		WithEnvVariable("NIX_CONFIG", "experimental-features = nix-command flakes").
+// 		WithDirectory("/src", m.Source).
+// 		WithWorkdir("/src").
+// 		WithExec([]string{"sh", "-c", "find . -name '*.nix' -exec nix run nixpkgs#nixfmt -- {} +"}).
+// 		Directory("/src")
+// 	return formatted.Changes(m.Source) // the diff, shown for review before it's applied
+// }
+
 func (m *Scripts) Fmt() *core.Changeset {
 	formatted := core.NewContainer().
 		From("nixos/nix:2.28.3").
 		WithEnvVariable("NIX_CONFIG", "experimental-features = nix-command flakes").
+		// install nixfmt BEFORE adding the source, so this step stays cached
+		WithExec([]string{"nix", "profile", "install", "nixpkgs#nixfmt"}).
 		WithDirectory("/src", m.Source).
 		WithWorkdir("/src").
-		WithExec([]string{"sh", "-c", "find . -name '*.nix' -exec nix run nixpkgs#nixfmt -- {} +"}).
+		WithExec([]string{"sh", "-c", "find . -name '*.nix' -exec nixfmt {} +"}).
 		Directory("/src")
-	return formatted.Changes(m.Source) // the diff, shown for review before it's applied
+	return formatted.Changes(m.Source)
 }
