@@ -16,6 +16,12 @@
     htop
   ];
 
+  environment.shellAliases = {
+    ll = "ls -l";
+    c = "clear";
+    rl = ''exec "$SHELL" -l'';
+  };
+
   services.resolved.enable = true;
   services.openssh.enable = true;
 
