@@ -33,9 +33,7 @@ type Entrypoint implements ModuleEntrypoint {
         )
         .withFunction(
           function("Fmt", typeDef.withObject("Changeset"))
-            .withDescription("Format every .nix file with nixfmt.")
-            .withSourceMap(sourceMap("main.go", 65, 1))
-            .withGenerator
+            .withSourceMap(sourceMap("main.go", 76, 1))
         )
         .withFunction(
           function("Run", typeDef.withKind(TypeDefKind.STRING_KIND))
