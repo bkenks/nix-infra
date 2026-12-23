@@ -1,6 +1,9 @@
+[task_config]
+includes = ["scripts"]
+
 [tools]
 lefthook = "2.2.4"
 
 [tasks."lefthook:init"]
 description = "Initialize lefthook in repo (only needed on fresh repo)"
-run = "lefthook install"
+run         = "lefthook install"

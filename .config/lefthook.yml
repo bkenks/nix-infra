@@ -40,15 +40,3 @@
 #
 #     - script: "hello.go"
 #       runner: go run
-
-pre-commit:
-  jobs:
-    - name: dagger generate (nixfmt)
-      glob: "*.nix"
-      run: dagger generate -y -s
-      stage_fixed: true
-
-pre-push:
-  jobs:
-    - name: dagger check
-      run: dagger check -q # exits non-zero if any check fails, which blocks the push
